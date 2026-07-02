@@ -79,7 +79,11 @@ func setup(player: Player) -> void:
 		pick_pile_ui_dict[area.get_instance_id()] = ui
 	)
 	detection_area.area_exited.connect(func(area: InteractionArea) -> void:
-		pick_pile_ui_dict.get(area.get_instance_id()).queue_free()
+		if area.owner_type != InteractionArea.OwnerType.ITEM:
+			return
+		var ui = pick_pile_ui_dict.get(area.get_instance_id())
+		if is_instance_valid(ui):
+			ui.queue_free()
 		pick_pile_ui_dict.erase(area.get_instance_id())
 	)
 	

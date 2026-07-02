@@ -11,7 +11,7 @@ func run() -> void:
 	if owner.is_moving():
 		emit_signal('finished','Run')
 	if owner.weapon_state == PlayerStateMachine.WeaponState.MELEE_WEAPON and Input.is_action_pressed("attack"):
-		owner.direction_to_mouse()
+		owner.face_attack_direction()
 		emit_signal('finished','MeleeAttack')
 		return
 	if owner.weapon_state != PlayerStateMachine.WeaponState.MELEE_WEAPON and Input.is_action_pressed('aim'):

@@ -1,0 +1,54 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://environment/objects/drivable_car.gd" id="1_car_script"]
+[ext_resource type="Texture2D" path="res://asset/images/car/car_uaz_anims.png" id="2_car_texture"]
+[ext_resource type="PackedScene" uid="uid://d0g2x7l1jodnh" path="res://mechanics/interaction_area.tscn" id="3_interaction"]
+[ext_resource type="AudioStream" path="res://asset/media/car/car_engine_idle_uaz.ogg" id="4_engine_idle"]
+[ext_resource type="AudioStream" path="res://asset/media/car/car_door_open.ogg" id="5_door_open"]
+[ext_resource type="AudioStream" path="res://asset/media/car/car_door_close.ogg" id="6_door_close"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(66, 26)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_interaction"]
+size = Vector2(104, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_car"]
+atlas = ExtResource("2_car_texture")
+region = Rect2(0, 0, 108, 108)
+
+[node name="DrivableUaz" type="CharacterBody2D"]
+y_sort_enabled = true
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_car_script")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = SubResource("AtlasTexture_car")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_body")
+
+[node name="InteractionArea" parent="." instance=ExtResource("3_interaction")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" index="0"]
+shape = SubResource("RectangleShape2D_interaction")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+enabled = false
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+zoom = Vector2(1.35, 1.35)
+
+[node name="EngineIdle" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_engine_idle")
+volume_db = -10.0
+autoplay = false
+
+[node name="DoorOpen" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_door_open")
+volume_db = -3.0
+
+[node name="DoorClose" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_door_close")
+volume_db = -3.0

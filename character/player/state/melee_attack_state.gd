@@ -2,9 +2,9 @@ extends State
 
 
 func start() -> void:
-	if not owner.is_moving():
-		owner.animation_tree.set('parameters/MeleeAttack/blend_position', owner.last_direction)
-		owner.playback.start('MeleeAttack')
+	owner.animation_tree.set('parameters/MeleeAttack/blend_position', owner.face_attack_direction())
+	owner.playback.start('MeleeAttack')
+	owner.perform_punch_attack()
 
 func run() -> void:
 	owner.get_input_direction()

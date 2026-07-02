@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://bk5umxaruqvjc"]
+
+[ext_resource type="Script" path="res://world.gd" id="1_world"]
+[ext_resource type="PackedScene" uid="uid://dki55m34v67wp" path="res://environment/ground.tscn" id="1_ground"]
+[ext_resource type="PackedScene" uid="uid://bc0vqye7xndin" path="res://character/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" uid="uid://iwyei4l0bm53" path="res://gui/status/status_ui.tscn" id="3_status_ui"]
+[ext_resource type="PackedScene" uid="uid://dai086rmd3g3s" path="res://gui/inventory_ui.tscn" id="4_inventory_ui"]
+[ext_resource type="PackedScene" path="res://gui/mobile_controls.tscn" id="5_mobile_controls"]
+[ext_resource type="PackedScene" path="res://environment/objects/drivable_car.tscn" id="6_drivable_volga"]
+[ext_resource type="PackedScene" path="res://environment/objects/drivable_uaz.tscn" id="7_drivable_uaz"]
+
+[node name="TestWorld" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_world")
+
+[node name="Ground" parent="." instance=ExtResource("1_ground")]
+
+[node name="DevCamera" parent="Ground" index="4"]
+enabled = false
+
+[node name="Player" parent="." groups=["player"] instance=ExtResource("2_player")]
+position = Vector2(780, 660)
+
+[node name="Camera2D" parent="Player" index="6"]
+enabled = true
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+zoom = Vector2(1.5, 1.5)
+
+[node name="DrivableVolga" parent="." instance=ExtResource("6_drivable_volga")]
+position = Vector2(860, 660)
+
+[node name="DrivableUaz" parent="." instance=ExtResource("7_drivable_uaz")]
+position = Vector2(740, 730)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="StatusUI" parent="CanvasLayer" instance=ExtResource("3_status_ui")]
+
+[node name="InventoryUI" parent="CanvasLayer" instance=ExtResource("4_inventory_ui")]
+visible = false
+
+[node name="MobileControls" parent="CanvasLayer" instance=ExtResource("5_mobile_controls")]
+
+[editable path="Ground"]
+[editable path="Player"]

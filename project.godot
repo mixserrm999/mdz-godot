@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="miniday"
+run/main_scene="uid://b3rbvu3iaughq"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -18,6 +19,7 @@ config/icon="res://icon.svg"
 
 PlayerStatus="*uid://bpminso8td3ev"
 ItemActionTable="*uid://3dyxqxf23328"
+MCPRuntime="*res://addons/godot_mcp_runtime/mcp_runtime_autoload.gd"
 
 [debug]
 
@@ -34,8 +36,16 @@ gdscript/warnings/confusable_local_declaration=0
 
 [display]
 
+window/size/viewport_width=1280
+window/size/viewport_height=720
 window/size/mode=2
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
 window/stretch/scale=1.5
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/godot_mcp_editor/plugin.cfg", "res://addons/godot_mcp_runtime/plugin.cfg")
 
 [input]
 
